@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.net.ConnectException;
 import java.net.DatagramSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.util.Scanner;
 
 public class TcpClient {
@@ -63,6 +64,8 @@ public class TcpClient {
             }
         } catch (ConnectException e) {
             System.out.println("No s'ha pogut connectar amb el servidor.");
+        } catch (SocketException e) {
+            System.out.println("El servidor ha tancat la connexió.");
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
