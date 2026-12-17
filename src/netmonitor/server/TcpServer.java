@@ -1,6 +1,7 @@
 package netmonitor.server;
 
 import java.io.IOException;
+import java.net.BindException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
@@ -24,6 +25,11 @@ public class TcpServer {
                     pool.execute(new ClientHandler(clientRegistry, udpBroadcaster, serverSocket, socket));
                     socketsClients.add(socket);
                 }
+            } catch (BindException e) {
+                System.out.println("El port 5000 ja està en ús.");
+                pool.shutdown();
+                pool.awaitTermination(5, TimeUnit.SECONDS);
+                udpBroadcaster.tancarSocket();
             } catch (SocketException e) {
                 System.out.println("Aturant servidor...");
                 for (Socket socket : socketsClients) {
@@ -32,7 +38,6 @@ public class TcpServer {
                 pool.shutdown();
                 pool.awaitTermination(5, TimeUnit.SECONDS);
                 udpBroadcaster.tancarSocket();
-
             }
 
         } catch (InterruptedException | IOException e) {
