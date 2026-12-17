@@ -3,17 +3,21 @@ package netmonitor.server;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.LocalTime;
 
 public class ClientHandler implements Runnable {
     private final ClientRegistry clientRegistry;
     private final UdpBroadcaster udpBroadcaster;
+    private final ServerSocket serverSocket;
     private final Socket socket;
 
-    public ClientHandler(ClientRegistry clientRegistry, UdpBroadcaster udpBroadcaster, Socket socket) {
+    public ClientHandler(ClientRegistry clientRegistry, UdpBroadcaster udpBroadcaster, ServerSocket serverSocket,
+            Socket socket) {
         this.clientRegistry = clientRegistry;
         this.udpBroadcaster = udpBroadcaster;
+        this.serverSocket = serverSocket;
         this.socket = socket;
     }
 
@@ -50,6 +54,14 @@ public class ClientHandler implements Runnable {
                     } else if (comanda.equals("BYE")) {
                         out.println("BYE");
                         break;
+                    } else if (comanda.equals("SHUTDOWN")) {
+                        if (socket.getInetAddress().isLoopbackAddress()) {
+                            udpBroadcaster.enviarMissatge("SERVER_DOWN|El servidor s'apaga");
+                            serverSocket.close();
+                            break;
+                        } else {
+                            out.println("ERROR|Permís denegat");
+                        }
                     } else {
                         out.println("ERROR|No existeix la comanda enviada.");
                     }
