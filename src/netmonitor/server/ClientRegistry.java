@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ClientRegistry {
+
     private final List<ClientInfo> clients = new ArrayList<>();
 
     synchronized void registrarClient(ClientInfo info) {
@@ -21,5 +22,4 @@ public class ClientRegistry {
     synchronized List<ClientInfo> obtenirCopiaClients() {
         return new ArrayList<>(clients);
     }
-
 }

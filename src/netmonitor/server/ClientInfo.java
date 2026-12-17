@@ -3,6 +3,7 @@ package netmonitor.server;
 import java.net.InetAddress;
 
 public class ClientInfo {
+
     private final InetAddress address;
     private final int port;
 

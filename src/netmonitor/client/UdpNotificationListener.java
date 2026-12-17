@@ -6,6 +6,7 @@ import java.net.DatagramSocket;
 import java.net.SocketException;
 
 public class UdpNotificationListener implements Runnable {
+
     private final DatagramSocket socketUDP;
 
     public UdpNotificationListener(DatagramSocket datagramSocket) {
@@ -16,9 +17,11 @@ public class UdpNotificationListener implements Runnable {
     public void run() {
         try {
             byte[] buffer = new byte[1024];
+
             while (!socketUDP.isClosed()) {
                 DatagramPacket rebut = new DatagramPacket(buffer, buffer.length);
                 socketUDP.receive(rebut);
+
                 String missatgeRebut = new String(rebut.getData(), 0, rebut.getLength());
                 System.out.println("\n[ALERTA UDP] " + missatgeRebut);
             }
@@ -28,5 +31,4 @@ public class UdpNotificationListener implements Runnable {
             System.out.println(e.getMessage());
         }
     }
-
 }

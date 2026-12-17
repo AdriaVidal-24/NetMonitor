@@ -5,20 +5,21 @@ import java.net.DatagramSocket;
 import java.net.SocketException;
 
 public class UdpBroadcaster {
+
     private final DatagramSocket datagramSocket;
     private final ClientRegistry registre;
 
-    public UdpBroadcaster(ClientRegistry clients) throws SocketException {
+    public UdpBroadcaster(ClientRegistry registre) throws SocketException {
         this.datagramSocket = new DatagramSocket(6000);
-        this.registre = clients;
+        this.registre = registre;
     }
 
-    synchronized public void enviarMissatge(String missatge) {
+    public synchronized void enviarMissatge(String missatge) {
         for (ClientInfo clientInfo : registre.obtenirCopiaClients()) {
             try {
                 byte[] missatgeBytes = missatge.getBytes();
-                DatagramPacket datagramPacket = new DatagramPacket(missatgeBytes, missatgeBytes.length,
-                        clientInfo.getAddress(), clientInfo.getPort());
+                DatagramPacket datagramPacket = new DatagramPacket(missatgeBytes, missatgeBytes.length, clientInfo.getAddress(), clientInfo.getPort());
+
                 datagramSocket.send(datagramPacket);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
@@ -26,7 +27,7 @@ public class UdpBroadcaster {
         }
     }
 
-    synchronized public void tancarSocket() {
+    public synchronized void tancarSocket() {
         datagramSocket.close();
     }
 }
